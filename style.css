@@ -1,0 +1,138 @@
+/* ===== Base layout ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+  color: #eef1ff;
+  background:
+    radial-gradient(1200px 800px at 10% -10%, #3e6aff 0%, transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, #6c8dff 0%, transparent 60%),
+    linear-gradient(180deg, #1e3a8a, #2b4eb5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* ===== Container ===== */
+.todo-container {
+  width: 90%;
+  max-width: 950px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 18px;
+  padding: 50px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.35);
+  position: relative;
+  overflow: hidden;
+  transform: scale(1.2);
+}
+
+/* sheen */
+.todo-container::after {
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(120deg, transparent 0 40%, rgba(255,255,255,.08) 45%, transparent 55% 100%);
+  pointer-events:none;
+}
+
+.todo-container h1 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 3.2vw, 34px);
+  letter-spacing: .3px;
+}
+
+/* ===== Input row ===== */
+.input-row {
+  display:flex; align-items:center; gap:10px;
+  margin-bottom: 16px;
+}
+
+#taskInput {
+  flex:1;
+  height: 60px; /* taller */
+  padding: 0 18px;
+  font-size: 18px; /* larger text */
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.05);
+  color: #eef1ff;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+#taskInput::placeholder { color: #9aa6d1; font-size: 16px; }
+#taskInput:focus {
+  border-color: rgba(121,138,255,.7);
+  box-shadow: 0 0 0 4px rgba(75,107,255,.18);
+  background: rgba(255,255,255,0.1);
+}
+
+#addTaskBtn {
+  height: 60px;
+  padding: 0 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #22e787, #17d96f);
+  color: #00130a;
+  font-weight: 700;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .08s ease, filter .2s ease, box-shadow .2s ease;
+  box-shadow: 0 10px 22px rgba(23,217,111,.25);
+}
+#addTaskBtn:hover { filter: brightness(1.06); }
+#addTaskBtn:active { transform: translateY(1px) scale(.98); }
+
+/* ===== List ===== */
+#taskList {
+  list-style:none; margin:0; padding:0;
+  display:grid; gap:12px;
+}
+
+#taskList li {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 14px;
+  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+}
+#taskList li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0,0,0,.35);
+  border-color: rgba(255,255,255,.28);
+}
+
+.content { display:flex; flex-direction:column; gap:6px; flex:1; min-width:0; }
+.task-text { font-size:16px; line-height:1.45; word-break:break-word; }
+.timestamp { font-size:12px; color:#b7c0e0; }
+
+.actions { display:flex; gap:10px; }
+.edit, .delete {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .2px;
+  cursor:pointer;
+  transition: transform .08s ease, filter .2s ease;
+}
+.edit { background: linear-gradient(135deg, #6d8bff, #4b6bff); }
+.delete { background: linear-gradient(135deg, #ff597a, #ff3d5a); }
+.edit:hover, .delete:hover { filter: brightness(1.06); }
+.edit:active, .delete:active { transform: translateY(1px) scale(.98); }
+
+.completed .task-text {
+  color:#9fb0d9;
+  text-decoration: line-through;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition:none !important; animation:none !important; }
+}
